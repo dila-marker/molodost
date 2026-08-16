@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Молодость — Салон-парикмахерская</title>
+    <style>
+        /* ----- ОБЩИЕ НАСТРОЙКИ (СТРОГИЙ, ДЕЛОВОЙ СТИЛЬ) ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #fcfcfc;
+            color: #1a1a1a;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ----- ШАПКА (МИНИМАЛИЗМ, ЧЕРНЫЙ) ----- */
+        .header {
+            background: #0a0a0a;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #333;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            font-size: 28px;
+            color: #f0f0f0;
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        .logo-text span {
+            color: #aaaaaa;
+            font-weight: 300;
+        }
+        .header-phone {
+            font-size: 17px;
+            font-weight: 500;
+            color: #f0f0f0;
+            text-decoration: none;
+            background: #2a2a2a;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: 0.3s;
+            border: 1px solid #444;
+        }
+        .header-phone:hover {
+            background: #333;
+            border-color: #666;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: #ffffff;
+            color: #0a0a0a;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: #f0f0f0;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            border: 1px solid #555;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn-secondary:hover {
+            background: #2a2a2a;
+            border-color: #888;
+        }
+
+        /* ----- ГЕРОЙ (СТРОГИЙ, БЕЗ ЛИШНЕГО) ----- */
+        .hero {
+            background: #f5f5f5;
+            padding: 70px 0 80px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .hero-text {
+            flex: 1.2;
+            min-width: 280px;
+        }
+        .hero-text h1 {
+            font-size: 42px;
+            color: #0a0a0a;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .hero-text h1 span {
+            color: #444;
+            font-weight: 300;
+        }
+        .hero-text .years {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 18px;
+            font-weight: 400;
+        }
+        .hero-text p {
+            font-size: 18px
+
+
+;
+            color: #333;
+            margin-bottom: 30px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .hero-image {
+            flex: 1;
+            min-width: 280px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            height: 340px;
+            background-image: url('https://via.placeholder.com/600x400/e0e0e0/888888?text=Молодость');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* ----- СЕКЦИИ ----- */
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 32px;
+            color: #0a0a0a;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 17px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ----- УСЛУГИ (СЕТКА, СТРОГАЯ) ----- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 20px;
+        }
+        .service-card {
+            background: #ffffff;
+            padding: 24px 16px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-color: #bbb;
+        }
+        .service-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .service-card h3 {
+            font-size: 17px;
+            color: #0a0a0a;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .service-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ----- ГАЛЕРЕЯ (МИНИМАЛИСТИЧНАЯ) ----- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            border-radius: 12px;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-color: #eaeaea;
+            transition: 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ----- ОТЗЫВЫ (СДЕРЖАННЫЕ) ----- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .review-card {
+            background: #ffffff;
+            padding: 25px 22px;
+            border-radius: 12px;
+            border: 1px solid #eaeaea;
+        }
+        .review-card .name {
+            font-weight: 700;
+            color: #0a0a0a;
+            font-size: 15px;
+        }
+        .review-card .stars {
+            color: #888;
+            letter-spacing: 2px;
+            font-size: 16px;
+        }
+        .review-card .text {
+            margin-top: 10px;
+            color: #444;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* ----- КОНТАКТЫ ----- */
+        .contacts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-c
+
+
+ontent: center;
+        }
+        .contacts-info {
+            flex: 1;
+            min-width: 260px;
+        }
+        .contacts-info p {
+            margin-bottom: 15px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .contacts-info strong {
+            color: #0a0a0a;
+            min-width: 100px;
+        }
+        .contacts-info a {
+            color: #0a0a0a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #ddd;
+        }
+        .contacts-info a:hover {
+            border-bottom-color: #0a0a0a;
+        }
+
+        /* ----- ПОДВАЛ (ЧЕРНЫЙ) ----- */
+        .footer {
+            background: #0a0a0a;
+            color: #aaaaaa;
+            padding: 40px 0 25px;
+            border-radius: 20px 20px 0 0;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .footer a {
+            color: #cccccc;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: #ffffff;
+        }
+        .footer .social {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .footer .social a {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            border: 1px solid #333;
+        }
+        .footer .social a:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ----- АДАПТАЦИЯ (ТЕЛЕФОН) ----- */
+        max-width: 768px {
+            .hero-text h1 { font-size: 28px; }
+            .header-inner { flex-direction: column; align-items: center; text-align: center; }
+            .hero { padding: 40px 0; }
+            .hero-image { height: 200px; }
+            .section-title { font-size: 26px; }
+            .contacts-info p { flex-wrap: wrap; }
+            .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo-block">
+            <span class="logo-icon">✧</span>
+            <div class="logo-text">Молодость <span>салон-парикмахерская</span></div>
+        </div>
+        <a href="tel:+78332549437" class="header-phone">📞 +7 (8332) 54-94-37</a>
+        <a href="#contact" class="btn-primary">Записаться</a>
+    </div>
+</header>
+
+<!-- ГЕРОЙ -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>Ваш <span>идеальный</span> мастер</h1>
+            <div class="years">🖤 Более 30 лет с вами</div>
+            <p>Салон-парикмахерская «Молодость» — это опыт, надежность и безупречный сервис. Наши мастера в профессии более 15 лет, доверьте им свою красоту.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Записаться онлайн</a>
+                <a href="#services" class="btn-secondary">Услуги</a>
+            </div>
+        </div>
+        <div class="hero-image" style="background-image: url('https://via.placeholder.com/600x400/e0e0e0/888888?text=Молодость+Киров');">
+            ✧ С 1993 года
+        </div>
+    </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services" class="section">
+    <div class="container">
+        <h2 class="section-title">Наши услуги</h2>
+        <p class="section-subtitle">Профессионализм и классический подход для вашего образа</p>
+        <div class="services-grid">
+            <div class="service-card"><div class="icon">✂️</div><h3>Стрижки</h3><p>Мужские, женские, детские</p></div>
+            <div class="service-card"><div class="icon">💇🏼‍♂️</div><h3>Барбершоп</h3><p>Мужские стрижки, бриться, уход</p></div>
+            <div class="service-card"><div class="icon">💅</div><h3>Маникюр</h3><p>Классика, аппаратный, дизайн</p></div>
+            <div class="service-card"
+
+
+><div class="icon">🦶</div><h3>Педикюр</h3><p>SPA-уход, обработка</p></div>
+            <div class="service-card"><div class="icon">🎨</div><h3>Окрашивание</h3><p>Тонирование, мелирование</p></div>
+            <div class="service-card"><div class="icon">👔</div><h3>Укладки</h3><p>Вечерние, свадебные, ежедневные</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ГАЛЕРЕЯ -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Наши работы</h2>
+        <p class="section-subtitle">Примеры того, что мы любим делать</p>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('https://via.placeholder.com/400x200/eaeaea/888888?text=Стрижка');"></div>
+            <div class="gallery-item" style="background-image: url('https://via.placeholder.com/400x200/d5d5d5/888888?text=Барбершоп');"></div>
+            <div class="gallery-item" style="background-image: url('https://via.placeholder.com/400x200/eaeaea/888888?text=Маникюр');"></div>
+            <div class="gallery-item" style="background-image: url('https://via.placeholder.com/400x200/d5d5d5/888888?text=Окрашивание');"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Отзывы</h2>
+        <div class="reviews-grid">
+            <div class="review-card"><div class="name">Иван</div><div class="stars">★★★★★</div><div class="text">«Стригусь здесь уже 10 лет. Мастера знают своё дело, всегда чисто и аккуратно. Рекомендую».</div></div>
+            <div class="review-card"><div class="name">Екатерина</div><div class="stars">★★★★★</div><div class="text">«Отличный салон! Делала маникюр и стрижку — всё на высшем уровне. Обязательно приду ещё».</div></div>
+            <div class="review-card"><div class="name">Алексей</div><div class="stars">★★★★★</div><div class="text">«Барбершоп — огонь! Быстро, качественно, по-мужски. Спасибо мастерам за отличную работу».</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contact" class="section">
+    <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contacts-grid">
+            <div class="contacts-info">
+                <p><strong>📍 Адрес:</strong> г. Киров, ул. Дерендяева, 91</p>
+                <p><strong>📞 Телефон:</strong> <a href="tel:+78332549437">+7 (8332) 54-94-37</a></p>
+                <p><strong>🕐 Режим работы:</strong>
+
+                    Пн–Пт: 9:00–19:00
+
+                    Сб: 10:00–17:00
+
+                    Вс: 10:00–15:00</p>
+                <p><strong>🌐 ВКонтакте:</strong> <a href="https://vk.ru/kirovmolodost" target="_blank">vk.ru/kirovmolodost</a></p>
+                
+
+                <a href="tel:+78332549437" class="btn-primary">📞 Позвонить сейчас</a>
+            </div>
+            <div style="flex:1; min-width:260px; background:#f0f0f0; border-radius:12px; padding:20px; text-align:center;">
+                <p style="color:#0a0a0a; font-weight:600;">📍 Карта</p>
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=49.6681,58.6030&z=16&pt=49.6681,58.6030&whatshere=point&text=Киров, улица Дерендяева, 91" width="100%" height="200" style="border:0; border-radius:12px;" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer class="footer">
+    <div class="container">
+        <div class="social">
+            <a href="https://vk.ru/kirovmolodost" target="_blank">🖤 ВКонтакте</a>
+        </div>
+        <p style="font-size:15px;">✧ Салон-парикмахерская «Молодость» — опыт и качество с 1993 года</p>
+        <p style="font-size:13px; opacity:0.5; margin-top:15px;">© 2026 Молодость. Все права защищены.</p>
+    </div>
+</footer>
+
+</body>
+</html>
+
+
+
+
